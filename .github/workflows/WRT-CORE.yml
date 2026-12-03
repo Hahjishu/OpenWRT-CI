@@ -141,17 +141,6 @@ jobs:
             mv -- "$PROJECT_MIRRORS_FILE.tmp" "$PROJECT_MIRRORS_FILE"
           fi
 
-      - name: Inject BE10000 Fix
-        run: |
-          PATCH="$GITHUB_WORKSPACE/Patches/404-mtd-parsers-qcomsmem-link-of-node.patch"
-          test -f "$PATCH"
-          dos2unix "$PATCH"
-          cd ./wrt/
-          test -d target/linux/generic/pending-6.18 || { echo "kernel pending dir changed - review patch"; exit 1; }
-          cp "$PATCH" target/linux/generic/pending-6.18/404-mtd-parsers-qcomsmem-link-of-node.patch
-          echo "BE10000 404 patch injected:"
-          ls -l target/linux/generic/pending-6.18/404-*
-
       - name: Check Scripts
         run: |
           find ./ -maxdepth 3 -type f -iregex ".*\(txt\|sh\)$" -exec dos2unix {} \; -exec chmod +x {} \;
